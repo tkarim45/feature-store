@@ -15,7 +15,7 @@ feature-store --json
 ```python
 store = FeatureStore(feature_events)
 
-# OFFLINE (training): as-of join — each row sees only features known at or before its label
+# OFFLINE (training): as-of join, each row sees only features known at or before its label
 train = store.get_historical_features(entity_df)            # point-in-time correct
 train = store.get_historical_features(entity_df, leaky=True)  # naive latest-value (WRONG)
 
