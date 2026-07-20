@@ -2,7 +2,7 @@
 
 A minimal but **correct** feature store: an offline path that builds training data with
 **point-in-time-correct joins**, and an online path that serves the latest materialized
-features. The whole project exists to make one failure mode concrete and *measurable* — the
+features. The whole project exists to make one failure mode concrete and *measurable*, the
 label leak that a point-in-time join prevents, and the train/serve skew you get without it.
 
 ```bash
@@ -32,12 +32,12 @@ online store materializes the latest value per entity into SQLite and serves it 
 
 A churn dataset is built so the trap is explicit. For each user the `spend_7d` feature has:
 
-- a **real but weak** pre-label signal (churners spend a bit less — separable at ~0.74 acc), and
-- a **post-label collapse** (churners drop to ~0 *after* the label fires — information that does
+- a **real but weak** pre-label signal (churners spend a bit less, separable at ~0.74 acc), and
+- a **post-label collapse** (churners drop to ~0 *after* the label fires, information that does
   not exist at prediction time).
 
-We train the same logistic-regression twice — once on point-in-time features, once on naive
-latest-value features — and score each both *offline* (test joined the same way) and *online*
+We train the same logistic-regression twice, once on point-in-time features, once on naive
+latest-value features, and score each both *offline* (test joined the same way) and *online*
 (test joined the point-in-time way, i.e. what serving actually sees).
 
 ## Measured results
@@ -52,14 +52,14 @@ latest-value features — and score each both *offline* (test joined the same wa
 Read that twice:
 
 - The **leaky join scores a perfect 1.000 offline** (and AUC 1.0). It looks like the best model
-  anyone has ever trained. In production it scores **0.611** — *worse than the honest model and
+  anyone has ever trained. In production it scores **0.611**, *worse than the honest model and
   barely above the 0.6 base rate.* The 0.389 gap is pure train/serve skew: it learned a decision
   boundary on a post-label collapse that never exists at inference time.
-- The **point-in-time join scores 0.742 both offline and online** — a perfectly consistent,
+- The **point-in-time join scores 0.742 both offline and online**, a perfectly consistent,
   trustworthy number. Lower on the offline leaderboard, **higher where it counts.**
 
 This is the entire value proposition of a feature store in one table: not speed, not
-convenience — **the offline number you celebrate is the online number you ship.**
+convenience, **the offline number you celebrate is the online number you ship.**
 
 ## Install & test
 
@@ -68,8 +68,8 @@ pip install -e ".[dev]"
 pytest -q          # 5 passed
 ```
 
-Tests assert the structural guarantee directly — `event_ts <= label_ts` for every
-point-in-time-joined row — plus the leakage/skew result end-to-end.
+Tests assert the structural guarantee directly, `event_ts <= label_ts` for every
+point-in-time-joined row, plus the leakage/skew result end-to-end.
 
 ## Stack
 
