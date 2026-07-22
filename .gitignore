@@ -6,3 +6,6 @@ build/
 dist/
 .venv/
 *.db
+
+# macOS
+.DS_Store
