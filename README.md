@@ -10,6 +10,13 @@ feature-store          # the leakage experiment
 feature-store --json
 ```
 
+
+## Architecture
+
+![architecture](docs/assets/architecture.png)
+
+*Interactive/exportable version: [`docs/assets/architecture.html`](docs/assets/architecture.html).*
+
 ## The two paths
 
 ```python
